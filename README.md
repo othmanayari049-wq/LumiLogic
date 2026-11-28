@@ -18,7 +18,7 @@
 | Timing | Executed control-signal waveforms and exportable clock trace |
 | Memory | Editable ROM, RAM and FIFO, register values and CSV export |
 | Signal | Simulated signals, seeded noise, reference and RAM output, RMSE |
-| Logic | Gates, flip-flops, decoder, comparator, binary arithmetic |
+| Logic | Gates, flip-flops, multiplexer/demultiplexer, priority encoder, decoder, counter, comparator, binary arithmetic |
 | Verification | 13 deterministic model regression checks |
 | VHDL | Downloadable streaming RTL and testbench |
 | Guide | Methodology, limitations, original circuit and viva quiz |
@@ -33,6 +33,9 @@ The site is a functional, clock-level reconstruction, not a Logisim emulator or 
 - 20 additional interface smoke checks using a mocked DOM passed, including rendering all ten tabs and exercising core interactions.
 - Full browser rendering, mobile accessibility audits, Logisim execution, VHDL compilation, hardware synthesis and physical PCB fabrication are not verified by those checks.
 - To check HDL with GHDL (if installed): `ghdl -a --std=08 vhdl/moving_average.vhd vhdl/tb_moving_average.vhd && ghdl -e --std=08 tb_moving_average && ghdl -r --std=08 tb_moving_average`.
+
+## Automated verification
+The Verify LumiLogic GitHub Actions workflow runs Node regressions, Chromium smoke tests, and a GHDL testbench. Inspect Actions for actual run status; screenshots are saved as workflow artifacts when available.
 
 ## Deploy on GitHub Pages
 In the repository, open **Settings → Pages**. Choose **Deploy from a branch**, select **main** and **/(root)**, then **Save**. The root already contains index.html and .nojekyll. GitHub Pages must be enabled by a repository administrator; check the resulting deployment status in the Actions tab.
