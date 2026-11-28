@@ -20,8 +20,8 @@ try {
  await page.screenshot({path:'screenshots/hardware.png',fullPage:true});
  await page.locator('#nav a[href="#memory"]').click();await page.locator('#romdata').fill('8,16,24,32,40,48,56,64,72');await page.getByRole('button',{name:'Load ROM & reset'}).click();await page.getByRole('button',{name:'Run to end'}).click();assert.match(await page.locator('tbody tr').last().innerText(),/44/);
  await page.locator('#nav a[href="#signal"]').click();await page.getByRole('button',{name:'Generate & run hardware'}).click();assert.match(await page.locator('main').innerText(),/Output RMSE/);
- await page.locator('#nav a[href="#verify"]').click();assert.equal(await page.locator('td .pass').count(),13);
+ await page.locator('#nav a[href="#verify"]').click();await page.getByRole('heading',{name:'Verification suite',exact:true}).waitFor();await page.locator('td .pass').last().waitFor();assert.equal(await page.locator('td .pass').count(),13);
  await page.getByRole('button',{name:'Theme'}).click();assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
- await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();await page.locator('#nav a[href="#overview"]').click();await page.screenshot({path:'screenshots/mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Toggle navigation'}).click();await page.locator('#nav a[href="#overview"]').click();await page.getByRole('heading',{name:'From binary to brilliance.'}).waitFor();await page.screenshot({path:'screenshots/mobile.png',fullPage:true});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  assert.deepEqual(errors,[]);console.log('Browser smoke checks passed: navigation, simulation, ROM, generated signals, verification, themes and mobile layout.');
 }finally{if(browser)await browser.close();server.close();}
