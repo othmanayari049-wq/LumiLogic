@@ -1,7 +1,7 @@
 # LumiLogic
 **From Binary to Brilliance.** An interactive digital logic laboratory centered on an eight-sample moving average circuit.
 
-**Pages URL (after Pages is enabled):** https://othmanayari049-wq.github.io/LumiLogic/
+**Pages URL:** https://othmanayari049-wq.github.io/LumiLogic/
 
 ## Quick start
 - Visit the Pages URL once deployment completes, or clone this repository and run `python -m http.server 8000`.
@@ -30,9 +30,12 @@ The site is a functional, clock-level reconstruction, not a Logisim emulator or 
 
 ## Verification
 - The core's 13 regression cases were executed in JavaScript; all passed.
-- 20 additional interface smoke checks using a mocked DOM passed, including rendering all ten tabs and exercising core interactions.
-- Full browser rendering, mobile accessibility audits, Logisim execution, VHDL compilation, hardware synthesis and physical PCB fabrication are not verified by those checks.
+- 26 additional interface smoke checks using a mocked DOM passed, including rendering all ten tabs and exercising core interactions.
+- The GitHub Actions run on 28 November 2026 ([run 46178001929](https://github.com/othmanayari049-wq/LumiLogic/actions/runs/46178001929)) passed actual Chromium smoke tests and all nine GHDL testbench assertions. Physical Logisim execution, formal accessibility certification, hardware synthesis and PCB fabrication remain outside the verified scope.
 - To check HDL with GHDL (if installed): `ghdl -a --std=08 vhdl/moving_average.vhd vhdl/tb_moving_average.vhd && ghdl -e --std=08 tb_moving_average && ghdl -r --std=08 tb_moving_average`.
+
+## Extended browser audit
+Run `npm install --no-save --package-lock=false playwright@1.56.1`, install a browser with `npx playwright install chromium`, and execute `node full-browser-test.mjs`. Set `BROWSER=firefox` or `BROWSER=webkit` after installing those engines; set `TARGET_URL=https://othmanayari049-wq.github.io/LumiLogic/` to exercise the production site instead of the checkout. Results and screenshots are recorded by the separate browser audit workflow.
 
 ## Automated verification
 The Verify LumiLogic GitHub Actions workflow runs Node regressions, Chromium smoke tests, and a GHDL testbench. Inspect Actions for actual run status; screenshots are saved as workflow artifacts when available.
